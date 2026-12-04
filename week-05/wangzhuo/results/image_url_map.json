@@ -1,0 +1,9 @@
+{
+ "charts/04_bench.png": "https://aibbs.thundersoft.com/static/20261204042817357_80.png",
+ "charts/01_matrix.png": "https://aibbs.thundersoft.com/static/20261204042829463_62.png",
+ "charts/03_guard_ablation.png": "https://aibbs.thundersoft.com/static/20261204042829697_94.png",
+ "charts/02_q9_case.png": "https://aibbs.thundersoft.com/static/20261204042829952_75.png",
+ "charts/06_cost.png": "https://aibbs.thundersoft.com/static/20261204042830192_62.png",
+ "charts/term_q11.png": "https://aibbs.thundersoft.com/static/20261204042830454_19.png",
+ "charts/05_rounds.png": "https://aibbs.thundersoft.com/static/20261204042830687_36.png"
+}

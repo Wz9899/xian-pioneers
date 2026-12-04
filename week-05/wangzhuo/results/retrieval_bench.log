@@ -1,0 +1,8 @@
+[default  ] Top-1 15/19  Top-3 19/19
+[no_expand] Top-1 15/19  Top-3 18/19
+[naive    ] Top-1 17/19  Top-3 19/19
+
+[故障矩阵补充行]
+  [PASS] kb_search top_k=99 超范围 -> 拦截: top_k 必须是 1~5 的整数(业务规则)
+  [PASS] kb_read 未知编号 kb-9-9 -> 拦截: 引用编号 'kb-9-9' 不在知识库中(可用编号见 kb_search 返回)
+已写入 results/retrieval_bench.json

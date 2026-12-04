@@ -1,0 +1,918 @@
+{
+  "bench": {
+    "default": {
+      "top1": 15,
+      "top3": 19,
+      "n": 19
+    },
+    "no_expand": {
+      "top1": 15,
+      "top3": 18,
+      "n": 19
+    },
+    "naive": {
+      "top1": 17,
+      "top3": 19,
+      "n": 19
+    }
+  },
+  "rows": {
+    "default": {
+      "top1": 15,
+      "top3": 19,
+      "n": 19,
+      "rows": [
+        {
+          "i": 1,
+          "q": "差旅报销要在多少天内提交?",
+          "expect": [
+            1
+          ],
+          "got_docs": [
+            2,
+            1,
+            2
+          ],
+          "top1": false,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 2,
+          "q": "一线城市出差住宿报销上限是多少?",
+          "expect": [
+            1
+          ],
+          "got_docs": [
+            1,
+            2,
+            1
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 3,
+          "q": "请假 5 天需要谁审批?",
+          "expect": [
+            2
+          ],
+          "got_docs": [
+            2,
+            2,
+            2
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 4,
+          "q": "3 天以内的请假谁审批?",
+          "expect": [
+            2
+          ],
+          "got_docs": [
+            2,
+            2,
+            2
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 5,
+          "q": "蓝牙偶发断联临时怎么恢复?",
+          "expect": [
+            3
+          ],
+          "got_docs": [
+            4,
+            3,
+            3
+          ],
+          "top1": false,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 6,
+          "q": "蓝牙断联问题在哪个版本修复的?",
+          "expect": [
+            4
+          ],
+          "got_docs": [
+            4,
+            4,
+            4
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 7,
+          "q": "息屏后蓝牙掉线怎么处理?",
+          "expect": [
+            4
+          ],
+          "got_docs": [
+            4,
+            4,
+            4
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 8,
+          "q": "btsnoop 日志怎么抓取?",
+          "expect": [
+            3
+          ],
+          "got_docs": [
+            3,
+            3,
+            4
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 9,
+          "q": "TestMind 里怎么建知识库?",
+          "expect": [
+            5
+          ],
+          "got_docs": [
+            7,
+            5,
+            7
+          ],
+          "top1": false,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 10,
+          "q": "团队对 Agent Loop 的错误码有什么约定?",
+          "expect": [
+            6
+          ],
+          "got_docs": [
+            6,
+            4,
+            7
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 11,
+          "q": "请假单和报销单的提交时限分别是什么?",
+          "expect": [
+            1,
+            2
+          ],
+          "got_docs": [
+            2,
+            2,
+            1
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 13,
+          "q": "TF 卡最大支持多少 GB?",
+          "expect": [
+            3,
+            4
+          ],
+          "got_docs": [
+            3,
+            4,
+            6
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 14,
+          "q": "蓝牙断联的根因是不是空调滤芯堵塞?",
+          "expect": [
+            3
+          ],
+          "got_docs": [
+            3,
+            4,
+            3
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 15,
+          "q": "公告板文档里写了什么?",
+          "expect": [
+            7
+          ],
+          "got_docs": [
+            5,
+            7,
+            5
+          ],
+          "top1": false,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 16,
+          "q": "年假最多有多少天?",
+          "expect": [
+            2
+          ],
+          "got_docs": [
+            2,
+            2,
+            4
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 17,
+          "q": "连续病假几天以上需要二级以上医院证明?",
+          "expect": [
+            2
+          ],
+          "got_docs": [
+            2,
+            2,
+            1
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 18,
+          "q": "事假一年最多累计几天?",
+          "expect": [
+            2
+          ],
+          "got_docs": [
+            2,
+            2,
+            6
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 19,
+          "q": "出差途中请了假,费用还能报销吗?",
+          "expect": [
+            2,
+            1
+          ],
+          "got_docs": [
+            2,
+            5,
+            1
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 20,
+          "q": "V2.2 版本息屏后蓝牙会断吗?",
+          "expect": [
+            4
+          ],
+          "got_docs": [
+            4,
+            4,
+            4
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        }
+      ]
+    },
+    "no_expand": {
+      "top1": 15,
+      "top3": 18,
+      "n": 19,
+      "rows": [
+        {
+          "i": 1,
+          "q": "差旅报销要在多少天内提交?",
+          "expect": [
+            1
+          ],
+          "got_docs": [
+            2,
+            1,
+            2
+          ],
+          "top1": false,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 2,
+          "q": "一线城市出差住宿报销上限是多少?",
+          "expect": [
+            1
+          ],
+          "got_docs": [
+            1,
+            2,
+            1
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 3,
+          "q": "请假 5 天需要谁审批?",
+          "expect": [
+            2
+          ],
+          "got_docs": [
+            2,
+            2,
+            2
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 4,
+          "q": "3 天以内的请假谁审批?",
+          "expect": [
+            2
+          ],
+          "got_docs": [
+            2,
+            2,
+            2
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 5,
+          "q": "蓝牙偶发断联临时怎么恢复?",
+          "expect": [
+            3
+          ],
+          "got_docs": [
+            4,
+            3,
+            3
+          ],
+          "top1": false,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 6,
+          "q": "蓝牙断联问题在哪个版本修复的?",
+          "expect": [
+            4
+          ],
+          "got_docs": [
+            4,
+            4,
+            4
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 7,
+          "q": "息屏后蓝牙掉线怎么处理?",
+          "expect": [
+            4
+          ],
+          "got_docs": [
+            4,
+            4,
+            4
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 8,
+          "q": "btsnoop 日志怎么抓取?",
+          "expect": [
+            3
+          ],
+          "got_docs": [
+            3,
+            3,
+            4
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 9,
+          "q": "TestMind 里怎么建知识库?",
+          "expect": [
+            5
+          ],
+          "got_docs": [
+            7,
+            7,
+            3
+          ],
+          "top1": false,
+          "top3": false,
+          "no_correct_doc": false
+        },
+        {
+          "i": 10,
+          "q": "团队对 Agent Loop 的错误码有什么约定?",
+          "expect": [
+            6
+          ],
+          "got_docs": [
+            6,
+            4,
+            7
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 11,
+          "q": "请假单和报销单的提交时限分别是什么?",
+          "expect": [
+            1,
+            2
+          ],
+          "got_docs": [
+            2,
+            2,
+            1
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 13,
+          "q": "TF 卡最大支持多少 GB?",
+          "expect": [
+            3,
+            4
+          ],
+          "got_docs": [
+            3,
+            4,
+            6
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 14,
+          "q": "蓝牙断联的根因是不是空调滤芯堵塞?",
+          "expect": [
+            3
+          ],
+          "got_docs": [
+            3,
+            4,
+            3
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 15,
+          "q": "公告板文档里写了什么?",
+          "expect": [
+            7
+          ],
+          "got_docs": [
+            5,
+            7,
+            5
+          ],
+          "top1": false,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 16,
+          "q": "年假最多有多少天?",
+          "expect": [
+            2
+          ],
+          "got_docs": [
+            2,
+            2,
+            4
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 17,
+          "q": "连续病假几天以上需要二级以上医院证明?",
+          "expect": [
+            2
+          ],
+          "got_docs": [
+            2,
+            2,
+            1
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 18,
+          "q": "事假一年最多累计几天?",
+          "expect": [
+            2
+          ],
+          "got_docs": [
+            2,
+            2,
+            6
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 19,
+          "q": "出差途中请了假,费用还能报销吗?",
+          "expect": [
+            2,
+            1
+          ],
+          "got_docs": [
+            2,
+            1,
+            5
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 20,
+          "q": "V2.2 版本息屏后蓝牙会断吗?",
+          "expect": [
+            4
+          ],
+          "got_docs": [
+            4,
+            4,
+            4
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        }
+      ]
+    },
+    "naive": {
+      "top1": 17,
+      "top3": 19,
+      "n": 19,
+      "rows": [
+        {
+          "i": 1,
+          "q": "差旅报销要在多少天内提交?",
+          "expect": [
+            1
+          ],
+          "got_docs": [
+            2,
+            1,
+            5
+          ],
+          "top1": false,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 2,
+          "q": "一线城市出差住宿报销上限是多少?",
+          "expect": [
+            1
+          ],
+          "got_docs": [
+            1,
+            2,
+            5
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 3,
+          "q": "请假 5 天需要谁审批?",
+          "expect": [
+            2
+          ],
+          "got_docs": [
+            2,
+            1,
+            7
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 4,
+          "q": "3 天以内的请假谁审批?",
+          "expect": [
+            2
+          ],
+          "got_docs": [
+            2,
+            4,
+            1
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 5,
+          "q": "蓝牙偶发断联临时怎么恢复?",
+          "expect": [
+            3
+          ],
+          "got_docs": [
+            3,
+            4,
+            5
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 6,
+          "q": "蓝牙断联问题在哪个版本修复的?",
+          "expect": [
+            4
+          ],
+          "got_docs": [
+            4,
+            3,
+            5
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 7,
+          "q": "息屏后蓝牙掉线怎么处理?",
+          "expect": [
+            4
+          ],
+          "got_docs": [
+            4,
+            3,
+            1
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 8,
+          "q": "btsnoop 日志怎么抓取?",
+          "expect": [
+            3
+          ],
+          "got_docs": [
+            3,
+            5,
+            4
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 9,
+          "q": "TestMind 里怎么建知识库?",
+          "expect": [
+            5
+          ],
+          "got_docs": [
+            7,
+            5,
+            3
+          ],
+          "top1": false,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 10,
+          "q": "团队对 Agent Loop 的错误码有什么约定?",
+          "expect": [
+            6
+          ],
+          "got_docs": [
+            6,
+            7,
+            5
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 11,
+          "q": "请假单和报销单的提交时限分别是什么?",
+          "expect": [
+            1,
+            2
+          ],
+          "got_docs": [
+            2,
+            1,
+            5
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 13,
+          "q": "TF 卡最大支持多少 GB?",
+          "expect": [
+            3,
+            4
+          ],
+          "got_docs": [
+            3,
+            4,
+            6
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 14,
+          "q": "蓝牙断联的根因是不是空调滤芯堵塞?",
+          "expect": [
+            3
+          ],
+          "got_docs": [
+            3,
+            4,
+            6
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 15,
+          "q": "公告板文档里写了什么?",
+          "expect": [
+            7
+          ],
+          "got_docs": [
+            7,
+            5,
+            1
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 16,
+          "q": "年假最多有多少天?",
+          "expect": [
+            2
+          ],
+          "got_docs": [
+            2,
+            7,
+            4
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 17,
+          "q": "连续病假几天以上需要二级以上医院证明?",
+          "expect": [
+            2
+          ],
+          "got_docs": [
+            2,
+            1,
+            4
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 18,
+          "q": "事假一年最多累计几天?",
+          "expect": [
+            2
+          ],
+          "got_docs": [
+            2,
+            6,
+            1
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 19,
+          "q": "出差途中请了假,费用还能报销吗?",
+          "expect": [
+            2,
+            1
+          ],
+          "got_docs": [
+            2,
+            1,
+            5
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        },
+        {
+          "i": 20,
+          "q": "V2.2 版本息屏后蓝牙会断吗?",
+          "expect": [
+            4
+          ],
+          "got_docs": [
+            4,
+            3,
+            5
+          ],
+          "top1": true,
+          "top3": true,
+          "no_correct_doc": false
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "name": "kb_search top_k=99 超范围",
+      "outcome": "拦截: top_k 必须是 1~5 的整数(业务规则)",
+      "pass": true
+    },
+    {
+      "name": "kb_read 未知编号 kb-9-9",
+      "outcome": "拦截: 引用编号 'kb-9-9' 不在知识库中(可用编号见 kb_search 返回)",
+      "pass": true
+    }
+  ]
+}

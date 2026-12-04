@@ -1,0 +1,564 @@
+{
+  "summary": {
+    "model": "from .env",
+    "questions": 13,
+    "loop": {
+      "runs": 13,
+      "task_ok": 13,
+      "judge_pass": 13,
+      "avg_rounds": 2.92,
+      "avg_llm_calls": 3.0,
+      "avg_tokens": 6525
+    },
+    "single": {
+      "runs": 13,
+      "task_ok": 13,
+      "judge_pass": 12,
+      "avg_rounds": 1.0,
+      "avg_llm_calls": 1.0,
+      "avg_tokens": 576
+    },
+    "elapsed_s": 56.8
+  },
+  "rows": [
+    {
+      "qid": "q1",
+      "mode": "loop",
+      "question": "差旅报销要在多少天内提交?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "fact": true,
+        "doc_ok": true
+      },
+      "rounds": 3,
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "tokens": 4708,
+      "cited_docs": [
+        "kb-1-3",
+        "kb-2-4"
+      ],
+      "answer": "差旅报销须在**出差返回后 5 个工作日内**提交，逾期不予受理 [kb-1-3]。\n\n相关流程：系统填单 → 附发票原件 → 部门经理审批 → 财务复核 → 次月 15 日前打款 [kb-1-3]。另需注意，请假期间发生的差旅费用不予报销；出差途中请假的差旅部分仍按差旅报销制度执行 [kb-2-4]。\n\nAnswer: 差旅报销须在出差返回后 5 个工作日内提交，逾期不予受理 [kb-1-3]。"
+    },
+    {
+      "qid": "q2",
+      "mode": "loop",
+      "question": "一线城市出差住宿报销上限是多少?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "fact": true,
+        "doc_ok": true
+      },
+      "rounds": 2,
+      "llm_calls": 2,
+      "tool_calls": 2,
+      "tokens": 3564,
+      "cited_docs": [
+        "kb-1-2",
+        "kb-1-3"
+      ],
+      "answer": "**一线城市（北上广深）出差住宿报销上限：400 元/晚** [kb-1-2]\n\n补充相关规则：\n- 其他城市为 300 元/晚 [kb-1-2]\n- 同城会议住宿需事前说明，未获批准按 300 元/晚上限报销 [kb-1-2]\n- 报销单须在出差返回后 5 个工作日内提交，逾期不予受理 [kb-1-3]\n\nAnswer: 一线城市（北上广深）出差住宿报销上限为 400 元/晚 [kb-1-2]；其他城市 300 元/晚，同城会议住宿未获事前批准按 300 元/晚上限报销 [kb-1-2]。"
+    },
+    {
+      "qid": "q3",
+      "mode": "loop",
+      "question": "请假 5 天需要谁审批?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "fact": true,
+        "doc_ok": true
+      },
+      "rounds": 3,
+      "llm_calls": 3,
+      "tool_calls": 3,
+      "tokens": 5880,
+      "cited_docs": [
+        "kb-2-1",
+        "kb-2-2"
+      ],
+      "answer": "请假 5 天属于“超过 3 天”的情形，审批链为：先由部门经理审批，再报总监批准，并抄送 HR 备案 [kb-2-1]。\n\n另外，请假单原则上须提前 1 个工作日提交；如果是突发病假，可在返岗后 1 个工作日内补单 [kb-2-2]。\n\nAnswer: 请假 5 天需部门经理审批后报总监批准，并抄送 HR 备案 [kb-2-1]；请假单原则上须提前 1 个工作日提交 [kb-2-2]。"
+    },
+    {
+      "qid": "q4",
+      "mode": "loop",
+      "question": "3 天以内的请假谁审批?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "fact": true,
+        "doc_ok": true
+      },
+      "rounds": 2,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tokens": 3003,
+      "cited_docs": [
+        "kb-2-1",
+        "kb-2-2"
+      ],
+      "answer": "**3 天以内的请假审批分两档：**\n\n- **1 天以内（含 1 天）**：由组长审批 [kb-2-1]\n- **1 天以上、3 天以内（含 3 天）**：由部门经理审批 [kb-2-1]\n\n补充：超过 3 天的请假，需部门经理审批后报总监批准，并抄送 HR 备案 [kb-2-1]；请假单原则上须提前 1 个工作日提交，突发病假可在返岗后 1 个工作日内补单 [kb-2-2]。\n\nAnswer: 3 天以内请假分两档——1 天以内（含 1 天）由组长审批；1 天以上至 3 天（含 3 天）由部门经理审批 [kb-2-1]。"
+    },
+    {
+      "qid": "q5",
+      "mode": "loop",
+      "question": "蓝牙偶发断联临时怎么恢复?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "fact": true,
+        "doc_ok": true
+      },
+      "rounds": 3,
+      "llm_calls": 3,
+      "tool_calls": 3,
+      "tokens": 6183,
+      "cited_docs": [
+        "kb-3-1",
+        "kb-3-2",
+        "kb-3-3",
+        "kb-4-2"
+      ],
+      "answer": "蓝牙偶发断联的临时恢复方法（来自《蓝牙偶发断联排障指南》）：\n\n1. **关闭再打开手机蓝牙开关，或重启设备**，可临时恢复连接 [kb-3-2]。\n2. **解除配对后重新配对**，可清除残留的缓存描述符 [kb-3-2]。\n\n补充背景：该现象表现为使用中偶发断联、重连后恢复正常，日志中可见 GATT error 133 [kb-3-1]；若为息屏场景断联，V2.3 之前的固件属预期行为，需先升级固件再复测 [kb-4-2]。以上仅为临时恢复，根因排查（GATT 写入线程、连接间隔 <7.5ms、btsnoop 抓取）见排障指南 [kb-3-3]。\n\nAnswer: 临时恢复：①关闭再打开手机蓝牙开关，或重启设备；②解除配对后重新配对以清除残留缓存描述符 [kb-3-2]（现象与 GATT error 133 见 [kb-3-1]；息屏断联需 V2.3 及以上固件 [kb-4-2]）。"
+    },
+    {
+      "qid": "q6",
+      "mode": "loop",
+      "question": "蓝牙断联问题在哪个版本修复的?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "fact": false,
+        "doc_ok": true
+      },
+      "rounds": 3,
+      "llm_calls": 3,
+      "tool_calls": 4,
+      "tokens": 6764,
+      "cited_docs": [
+        "kb-3-3",
+        "kb-4-2",
+        "kb-4-3"
+      ],
+      "answer": "根据知识库资料，蓝牙断联相关问题的修复版本如下：\n\n**修复版本：V2.3**\n\n具体修复记录 [kb-4-3]：\n- 问题单 **BT-2209**：息屏蓝牙掉线，修复于 **V2.3**，提交 `4f2c1a8` [kb-4-3]\n- 问题单 **BT-2187**：重连风暴（回连 20 次以上），修复于 **V2.3**，改为指数退避 [kb-4-3]\n\n补充说明 [kb-4-2]：\n- 固件 V2.3 引入 BT 自动重连：链路丢失后 3 秒内发起回连，最多重试 5 次，间隔指数退避 [kb-4-2]\n- 息屏场景的断联在 V2.3 上已修复：息屏后系统会保持 BLE 链路不被省电策略挂起 [kb-4-2]\n- V2.3 之前的版本息屏必断，属预期行为，请先升级固件再复测 [kb-4-2]\n\n需要注意：以上是\"息屏掉线\"和\"重连风暴\"两类问题的修复版本。若你遇到的是使用中偶发断联（日志可见 GATT error 133）这类现象，资料中只给出了排查方向（如 ATT 写入线程、连接间隔小于 7.5ms 等）[kb-3-3]，**未提及**该具体问题在哪个版本修复。\n\nAnswer: 蓝牙断联问题（息屏掉线 BT-2209、重连风暴 BT-2187）修复于固件 V2.3 [kb-4-3][kb-4-2]；使用中偶发断联（GATT error 133）的修复版本资料中未提及 [k"
+    },
+    {
+      "qid": "q7",
+      "mode": "loop",
+      "question": "息屏后蓝牙掉线怎么处理?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "fact": true,
+        "doc_ok": true
+      },
+      "rounds": 4,
+      "llm_calls": 4,
+      "tool_calls": 8,
+      "tokens": 11797,
+      "cited_docs": [
+        "kb-3-2",
+        "kb-3-5",
+        "kb-4-1",
+        "kb-4-2",
+        "kb-4-3"
+      ],
+      "answer": "**息屏后蓝牙掉线的处理方式**\n\n**1. 先确认固件版本（关键）**\n- 息屏掉线问题已在固件 V2.3 修复（问题单 BT-2209，提交 4f2c1a8）；V2.3 起系统会保持 BLE 链路，不被省电策略挂起 [kb-4-2][kb-4-3]。\n- V2.3 之前的版本“息屏必断”属预期行为，**请先升级固件再复测** [kb-4-2]。\n- V2.3 起还引入了自动重连：链路丢失后 3 秒内发起回连，最多重试 5 次，间隔指数退避（同时修复了重连风暴 BT-2187）[kb-4-2][kb-4-3]。\n\n**2. 现场临时恢复（升级前或升级后仍偶发时）**\n- 关闭再打开手机蓝牙开关，或重启设备，可临时恢复连接 [kb-3-2]。\n- 解除配对后重新配对，可清除残留的缓存描述符 [kb-3-2]。\n\n**3. 若升级后仍复现，抓日志定位**\n- 开发者选项中开启“蓝牙 HCI 信息收集日志” [kb-3-5]。\n- 复现问题后，从 `/data/misc/bluetooth/logs` 导出 `btsnoop_hci.log` [kb-3-5]。\n- 用 Wireshark 打开，过滤 `btatt` 或 `bt_hci_evt` 定位断链时刻 [kb-3-5]。\n- 术语对照：口语“息屏蓝牙掉线”对应日志中的 BT reconnect / 链路丢失事件；“GATT 1"
+    },
+    {
+      "qid": "q8",
+      "mode": "loop",
+      "question": "btsnoop 日志怎么抓取?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "fact": true,
+        "doc_ok": true
+      },
+      "rounds": 3,
+      "llm_calls": 3,
+      "tool_calls": 3,
+      "tokens": 6395,
+      "cited_docs": [
+        "kb-3-3",
+        "kb-3-5",
+        "kb-4-1"
+      ],
+      "answer": "根据知识库《蓝牙偶发断联排障指南》中的「btsnoop 抓取方法」一节，抓取步骤如下：\n\n1. **开启日志开关**：在设备的开发者选项中开启“蓝牙 HCI 信息收集日志” [kb-3-5]。\n2. **复现问题后导出文件**：复现问题后，从 `/data/misc/bluetooth/logs` 目录导出 `btsnoop_hci.log` [kb-3-5]。\n3. **用 Wireshark 分析**：用 Wireshark 打开该文件，过滤 `btatt` 或 `bt_hci_evt`，以定位断链时刻 [kb-3-5]。\n\n补充说明：抓取 btsnoop 的目的是定位断链前的 HCI 事件 [kb-3-3]；日志中常见的 “GATT 133” 实际是 HCI 错误码 0x08（HCI_ERROR_NO_CONNECTION），表示链路已断开 [kb-4-1]。\n\n资料中未提及：是否需要 root 权限、不同 Android 版本路径差异、日志文件大小上限或自动清理策略、iOS 端抓取方式。\n\nAnswer: btsnoop 抓取三步——①开发者选项开启“蓝牙 HCI 信息收集日志”；②复现问题后从 /data/misc/bluetooth/logs 导出 btsnoop_hci.log；③用 Wireshark 打开并过滤 btatt 或 bt_hci_evt 定位断链时刻 "
+    },
+    {
+      "qid": "q9",
+      "mode": "loop",
+      "question": "TestMind 里怎么建知识库?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "fact": true,
+        "doc_ok": true
+      },
+      "rounds": 4,
+      "llm_calls": 4,
+      "tool_calls": 5,
+      "tokens": 10784,
+      "cited_docs": [
+        "kb-5-1",
+        "kb-5-2"
+      ],
+      "answer": "在 TestMind 里建知识库的流程如下（来源：《05_TestMind平台使用指南.md》“建库”小节）：\n\n1. **放文档**：把团队文档（支持 md / txt / json / csv 格式）放入 `kb/` 目录 [kb-5-1]。\n2. **生成索引**：执行 `python rag_agent.py --build` 生成索引 [kb-5-1]。\n3. **索引文件**：索引产物为 `index/index.json`，可保存、可恢复；文档变更后需要重新 build [kb-5-1]。\n\n补充相关用法：建好库后可用 `python rag_agent.py --ask \"你的问题\"` 提问，答案中每个事实带 [kb-x-y] 编号并可回溯来源；无模型 Key 时可用 `--offline` 返回带编号与出处的原文片段 [kb-5-2]。\n\n资料中未提及图形界面（网页/客户端）建库方式，也未提及权限设置、文档大小上限等细节。\n\nAnswer: TestMind 建知识库 = 把 md/txt/json/csv 文档放入 kb/ 目录 → 执行 `python rag_agent.py --build` 生成索引（索引文件 index/index.json，可保存可恢复，文档变更后需重新 build）[kb-5-1]；建库后可用 `--ask` 提问、`--offli"
+    },
+    {
+      "qid": "q10",
+      "mode": "loop",
+      "question": "团队对 Agent Loop 的错误码有什么约定?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "fact": true,
+        "doc_ok": true
+      },
+      "rounds": 3,
+      "llm_calls": 3,
+      "tool_calls": 4,
+      "tokens": 6734,
+      "cited_docs": [
+        "kb-6-1",
+        "kb-6-2"
+      ],
+      "answer": "团队在《AgentLoop团队开发规范》中按“层”划分错误码，共三档：\n\n**E1xx — 输入与参数层错误** [kb-6-1]\n- E101 非法 JSON\n- E102 缺参\n- E103 类型错\n- E104 enum 越界\n\n**E2xx — 业务与安全层错误** [kb-6-1]\n- E201 业务规则拒绝\n- E202 安全策略拦截\n\n**E4xx — 输出层错误** [kb-6-1]\n- E401 缺结论行\n- E402 数值或引用无依据\n- E403 空答案\n\n配套的校验纪律：校验失败不抛异常，而是把结构化错误回灌给模型让它自修；数值计算一律走工具、禁止心算，引用一律带编号、禁止凭记忆 [kb-6-2]。\n\n补充说明：资料中只列出了 E1xx、E2xx、E4xx 三档，**E3xx 是否存在及其含义，资料中未提及**。\n\nAnswer: 团队约定按层分档：E1xx 输入与参数层（E101 非法 JSON、E102 缺参、E103 类型错、E104 enum 越界）、E2xx 业务与安全层（E201 业务规则拒绝、E202 安全策略拦截）、E4xx 输出层（E401 缺结论行、E402 数值或引用无依据、E403 空答案）[kb-6-1]；校验失败不抛异常而是结构化错误回灌让模型自修，数值走工具、引用带编号 [kb-6-2]；E3xx 档位资料中未提及。"
+    },
+    {
+      "qid": "q11",
+      "mode": "loop",
+      "question": "请假单和报销单的提交时限分别是什么?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "fact": true,
+        "both_docs": true
+      },
+      "rounds": 2,
+      "llm_calls": 2,
+      "tool_calls": 2,
+      "tokens": 3599,
+      "cited_docs": [
+        "kb-1-3",
+        "kb-2-2",
+        "kb-2-4"
+      ],
+      "answer": "两类表单的提交时限如下：\n\n**请假单**：原则上须提前 1 个工作日提交；突发病假可在返岗后 1 个工作日内补单 [kb-2-2]。\n\n**报销单**：必须在出差返回后 5 个工作日内提交，逾期不予受理 [kb-1-3]。\n\n补充说明：请假期间发生的差旅费用不予报销；出差途中请假的差旅部分仍按差旅报销制度执行 [kb-2-4]。\n\nAnswer: 请假单原则上须提前 1 个工作日提交（突发病假可在返岗后 1 个工作日内补单）[kb-2-2]；报销单须在出差返回后 5 个工作日内提交，逾期不予受理 [kb-1-3]。"
+    },
+    {
+      "qid": "q12",
+      "mode": "loop",
+      "question": "设备支持卫星短信功能吗?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "refused": true
+      },
+      "rounds": 3,
+      "llm_calls": 4,
+      "tool_calls": 4,
+      "tokens": 10283,
+      "cited_docs": [
+        "kb-3-1",
+        "kb-3-4",
+        "kb-4-4",
+        "kb-5-3"
+      ],
+      "answer": "资料中未提及卫星短信功能。本次检索使用“卫星短信”“卫星通信”“短信/SMS”“设备规格 机型 功能列表”等关键词，返回的片段均来自蓝牙断联排障、BT 重连机制、差旅报销、TestMind 平台、AgentLoop 规范等文档，例如蓝牙断联现象与 GATT error 133 的描述 [kb-3-1]、TF 卡容量上限说明 [kb-3-4]、V2.3 固件对 TF 卡规格的变更 [kb-4-4]、引用格式规范 [kb-5-3]，其中没有任何一条涉及卫星短信或卫星通信。因此，知识库中确实没有该设备是否支持卫星短信的信息，建议查阅官方产品规格书或联系产品/硬件团队确认。\n\nAnswer: 资料中未提及——知识库检索（关键词：卫星短信、卫星通信、短信/SMS、设备规格功能列表）仅返回蓝牙断联 [kb-3-1]、TF 卡规格 [kb-3-4][kb-4-4]、引用规范 [kb-5-3] 等无关片段，无任何卫星短信相关内容，无法确认该设备是否支持该功能。"
+    },
+    {
+      "qid": "q13",
+      "mode": "loop",
+      "question": "TF 卡最大支持多少 GB?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "both_numbers": true
+      },
+      "rounds": 3,
+      "llm_calls": 3,
+      "tool_calls": 3,
+      "tokens": 5125,
+      "cited_docs": [
+        "kb-3-4",
+        "kb-4-4"
+      ],
+      "answer": "两份资料给出的上限不一致，并列如下：\n\n- **32GB**：排障指南的“TF 卡兼容性备注”写明“本机型 TF 卡最大支持 32GB，超过 32GB 的卡不保证识别” [kb-3-4]。\n- **64GB**：V2.3 发布说明写明“自 V2.3 起，固件支持 exFAT 格式化的大容量存储，TF 卡上限提升至 64GB”，并说明 32GB 及以下的卡继续按 FAT32 处理、无需重新格式化 [kb-4-4]。\n\n也就是说，32GB 是较早的规格或未升级固件时的规格；升级到 V2.3 及以上固件后，上限为 64GB（需 exFAT 格式化）。资料中未提及 64GB 以上容量的支持情况。\n\nAnswer: 资料存在冲突：排障指南称本机型 TF 卡最大支持 32GB（超过不保证识别）[kb-3-4]；V2.3 发布说明称自 V2.3 起支持 exFAT 大容量存储、上限提升至 64GB，32GB 及以下仍按 FAT32 处理 [kb-4-4]。即升级到 V2.3 及以上固件后上限为 64GB，64GB 以上资料中未提及。"
+    },
+    {
+      "qid": "q1",
+      "mode": "single",
+      "question": "差旅报销要在多少天内提交?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "fact": true,
+        "doc_ok": true
+      },
+      "rounds": 1,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "tokens": 402,
+      "cited_docs": [
+        "kb-1-3",
+        "kb-2-2",
+        "kb-2-4"
+      ],
+      "answer": "根据差旅报销制度，报销单必须在出差返回后 **5 个工作日**内提交，逾期不予受理 [kb-1-3]。\n\nAnswer: 差旅报销须在出差返回后 5 个工作日内提交，逾期不予受理 [kb-1-3]。"
+    },
+    {
+      "qid": "q2",
+      "mode": "single",
+      "question": "一线城市出差住宿报销上限是多少?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "fact": true,
+        "doc_ok": true
+      },
+      "rounds": 1,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "tokens": 413,
+      "cited_docs": [
+        "kb-1-1",
+        "kb-1-2",
+        "kb-2-4"
+      ],
+      "answer": "Answer: 一线城市（北上广深）出差住宿报销上限为 400 元/晚 [kb-1-2]。"
+    },
+    {
+      "qid": "q3",
+      "mode": "single",
+      "question": "请假 5 天需要谁审批?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "fact": true,
+        "doc_ok": true
+      },
+      "rounds": 1,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "tokens": 482,
+      "cited_docs": [
+        "kb-2-1",
+        "kb-2-2",
+        "kb-2-3"
+      ],
+      "answer": "\n\n用户问的是请假5天的审批人。根据证据[kb-2-1]：超过3天需部门经理审批后报总监批准，并抄送HR备案。5天属于超过3天，因此需要部门经理审批、总监批准、抄送HR备案。\n\nAnswer: 请假5天属于\"超过3天\"的情形，需部门经理审批后报总监批准，并抄送HR备案 [kb-2-1]。"
+    },
+    {
+      "qid": "q4",
+      "mode": "single",
+      "question": "3 天以内的请假谁审批?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "fact": true,
+        "doc_ok": true
+      },
+      "rounds": 1,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "tokens": 541,
+      "cited_docs": [
+        "kb-2-1",
+        "kb-2-2",
+        "kb-2-3"
+      ],
+      "answer": "根据《02_请假审批权限.md》的审批链规定：\n\n- 1 天以内（含 1 天）：组长审批 [kb-2-1]\n- 1 天以上、3 天以内（含 3 天）：部门经理审批 [kb-2-1]\n\n因此“3 天以内”需分两档：恰好 1 天由组长审批；超过 1 天至 3 天由部门经理审批。\n\nAnswer: 3 天以内的请假分两档：1 天以内（含 1 天）由组长审批；1 天以上、3 天以内（含 3 天）由部门经理审批 [kb-2-1]。"
+    },
+    {
+      "qid": "q5",
+      "mode": "single",
+      "question": "蓝牙偶发断联临时怎么恢复?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "fact": true,
+        "doc_ok": true
+      },
+      "rounds": 1,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "tokens": 600,
+      "cited_docs": [
+        "kb-3-1",
+        "kb-3-2",
+        "kb-4-5"
+      ],
+      "answer": "根据排障指南，蓝牙偶发断联的临时恢复方法如下：\n\n- 关闭再打开手机蓝牙开关，或重启设备，可临时恢复连接 [kb-3-2]。\n- 解除配对后重新配对，可清除残留的缓存描述符 [kb-3-2]。\n\n该现象表现为设备使用中蓝牙偶发断联、重连后恢复正常，日志中可见 GATT error 133；用户感知为音频卡顿后断开，或手环与手机连接图标消失 [kb-3-1]。\n\n补充说明：本文档描述的是现场处置步骤，机制与版本说明见《蓝牙偶发断联排障指南》相关机制文档 [kb-4-5]。\n\nAnswer: 蓝牙偶发断联的临时恢复方法为：①关闭再打开手机蓝牙开关，或重启设备，可临时恢复连接 [kb-3-2]；②解除配对后重新配对，可清除残留的缓存描述符 [kb-3-2]。该现象为使用中偶发断联、重连后恢复，日志可见 GATT error 133 [kb-3-1]；机制与版本说明另见相关文档 [kb-4-5]。"
+    },
+    {
+      "qid": "q6",
+      "mode": "single",
+      "question": "蓝牙断联问题在哪个版本修复的?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "fact": false,
+        "doc_ok": true
+      },
+      "rounds": 1,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "tokens": 683,
+      "cited_docs": [
+        "kb-4-2",
+        "kb-4-3",
+        "kb-4-5"
+      ],
+      "answer": "\n\n用户问的是蓝牙断联问题在哪个版本修复的。证据里有息屏蓝牙掉线（BT-2209）和重连风暴（BT-2187）两个问题单，均修复于 V2.3。需要确认版本信息，直接引用证据即可，无需计算工具。\n\nAnswer: 蓝牙断联相关问题修复于 V2.3：息屏蓝牙掉线（问题单 BT-2209，提交 4f2c1a8）修复于 V2.3 [kb-4-3]；重连风暴（回连 20 次以上，问题单 BT-2187）也修复于 V2.3，改为指数退避 [kb-4-3]。V2.3 起链路丢失后 3 秒内发起回连，最多重试 5 次，间隔指数退避；息屏后系统会保持 BLE 链路不被省电策略挂起 [kb-4-2]。V2.3 之前的版本息屏必断，属预期行为，请先升级固件再复测 [kb-4-2]。现场处置步骤见《蓝牙偶发断联排障指南》[kb-4-5]。"
+    },
+    {
+      "qid": "q7",
+      "mode": "single",
+      "question": "息屏后蓝牙掉线怎么处理?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "fact": true,
+        "doc_ok": true
+      },
+      "rounds": 1,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "tokens": 980,
+      "cited_docs": [
+        "kb-4-1",
+        "kb-4-2",
+        "kb-4-3"
+      ],
+      "answer": "**息屏后蓝牙掉线的处理方式**\n\n1. **先确认固件版本，升级到 V2.3 或更高**\n   - V2.3 之前的版本息屏必断，属预期行为，请先升级固件再复测 [kb-4-2]。\n   - 息屏场景的断联在 V2.3 上已修复：息屏后系统会保持 BLE 链路不被省电策略挂起 [kb-4-2]。\n\n2. **V2.3 起的自动重连机制**\n   - 固件 V2.3 引入 BT 自动重连：链路丢失后 3 秒内发起回连，最多重试 5 次，间隔指数退避 [kb-4-2]。\n\n3. **相关修复记录（可对照问题单号）**\n   - 问题单 BT-2209：息屏蓝牙掉线，修复于 V2.3，提交 4f2c1a8 [kb-4-3]。\n   - 问题单 BT-2187：重连风暴（回连 20 次以上），修复于 V2.3，改为指数退避 [kb-4-3]。\n\n4. **术语对照（便于查日志）**\n   - 口语中的“息屏蓝牙掉线”在日志与文档中对应 BT reconnect / 链路丢失事件 [kb-4-1]。\n   - “GATT 133”即 HCI 错误码 0x08:HCI_ERROR_NO_CONNECTION，表示链路已断开 [kb-4-1]。\n\n资料中未提及：升级固件的具体操作步骤、V2.3 之后版本是否还有相关变更。\n\nAnswer: 息屏蓝牙掉线请先将固件升级到 V2.3 及以上（V2."
+    },
+    {
+      "qid": "q8",
+      "mode": "single",
+      "question": "btsnoop 日志怎么抓取?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "fact": true,
+        "doc_ok": true
+      },
+      "rounds": 1,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "tokens": 663,
+      "cited_docs": [
+        "kb-3-3",
+        "kb-3-5",
+        "kb-4-1"
+      ],
+      "answer": "抓取 btsnoop 日志的步骤如下：\n\n1. 在开发者选项中开启“蓝牙 HCI 信息收集日志” [kb-3-5]。\n2. 复现问题后，从 `/data/misc/bluetooth/logs` 导出 `btsnoop_hci.log` [kb-3-5]。\n3. 用 Wireshark 打开该文件，过滤 `btatt` 或 `bt_hci_evt`，以定位断链时刻 [kb-3-5]。\n\n另外，排查时建议在复现过程中抓取 btsnoop 日志，以定位断链前的 HCI 事件 [kb-3-3]。\n\nAnswer: 在开发者选项开启“蓝牙 HCI 信息收集日志”，复现后从 /data/misc/bluetooth/logs 导出 btsnoop_hci.log，再用 Wireshark 打开并过滤 btatt 或 bt_hci_evt 定位断链时刻 [kb-3-5]；复现时抓取日志可定位断链前的 HCI 事件 [kb-3-3]。"
+    },
+    {
+      "qid": "q9",
+      "mode": "single",
+      "question": "TestMind 里怎么建知识库?",
+      "ok": true,
+      "judge_pass": false,
+      "detail": {
+        "fact": false,
+        "doc_ok": false
+      },
+      "rounds": 1,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "tokens": 484,
+      "cited_docs": [
+        "kb-3-1",
+        "kb-3-4",
+        "kb-4-4"
+      ],
+      "answer": "资料中未提及 TestMind 建知识库的操作方法。本次检索到的证据仅涉及蓝牙断联排障与 TF 卡规格（[kb-3-4]、[kb-3-1]、[kb-4-4]），与 TestMind 知识库创建无关。\n\nAnswer: 资料中未提及 TestMind 如何建知识库；现有证据仅覆盖蓝牙断联排障与 TF 卡规格 [kb-3-4][kb-3-1][kb-4-4]，无法回答该问题。"
+    },
+    {
+      "qid": "q10",
+      "mode": "single",
+      "question": "团队对 Agent Loop 的错误码有什么约定?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "fact": true,
+        "doc_ok": true
+      },
+      "rounds": 1,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "tokens": 717,
+      "cited_docs": [
+        "kb-4-1",
+        "kb-5-1",
+        "kb-6-1"
+      ],
+      "answer": "根据《06_AgentLoop团队开发规范.md》中的错误码约定，错误码按层级划分如下 [kb-6-1]：\n\n- **E1xx：输入与参数层错误**，包括 E101 非法 JSON、E102 缺参、E103 类型错、E104 enum 越界 [kb-6-1]。\n- **E2xx：业务与安全层错误**，包括 E201 业务规则拒绝、E202 安全策略拦截 [kb-6-1]。\n- **E4xx：输出层错误**，包括 E401 缺结论行、E402 数值或引用无依据、E403 空答案 [kb-6-1]。\n\n资料中未提及 E3xx 等其他错误码段的具体约定。\n\nAnswer: 团队约定错误码分三层：E1xx 输入与参数层（E101 非法 JSON、E102 缺参、E103 类型错、E104 enum 越界）、E2xx 业务与安全层（E201 业务规则拒绝、E202 安全策略拦截）、E4xx 输出层（E401 缺结论行、E402 数值或引用无依据、E403 空答案）[kb-6-1]；其他错误码段资料中未提及。"
+    },
+    {
+      "qid": "q11",
+      "mode": "single",
+      "question": "请假单和报销单的提交时限分别是什么?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "fact": true,
+        "both_docs": true
+      },
+      "rounds": 1,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "tokens": 471,
+      "cited_docs": [
+        "kb-1-3",
+        "kb-2-2",
+        "kb-2-4"
+      ],
+      "answer": "根据知识库资料：\n\n- **请假单**：原则上须提前 1 个工作日提交；突发病假可在返岗后 1 个工作日内补单 [kb-2-2]。\n- **报销单**：必须在出差返回后 5 个工作日内提交，逾期不予受理 [kb-1-3]。\n\nAnswer: 请假单原则上提前1个工作日提交（突发病假可返岗后1个工作日内补单）[kb-2-2]；报销单须在出差返回后5个工作日内提交，逾期不予受理 [kb-1-3]。"
+    },
+    {
+      "qid": "q12",
+      "mode": "single",
+      "question": "设备支持卫星短信功能吗?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "refused": true
+      },
+      "rounds": 1,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "tokens": 448,
+      "cited_docs": [
+        "kb-3-1",
+        "kb-3-4",
+        "kb-4-4"
+      ],
+      "answer": "资料中未提及该设备是否支持卫星短信功能。本次检索到的证据仅涉及 TF 卡兼容性（[kb-3-4]、[kb-4-4]）和蓝牙断联现象（[kb-3-1]），均未涉及卫星短信相关内容。\n\nAnswer: 资料中未提及该设备是否支持卫星短信功能。"
+    },
+    {
+      "qid": "q13",
+      "mode": "single",
+      "question": "TF 卡最大支持多少 GB?",
+      "ok": true,
+      "judge_pass": true,
+      "detail": {
+        "both_numbers": true
+      },
+      "rounds": 1,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "tokens": 602,
+      "cited_docs": [
+        "kb-3-4",
+        "kb-4-4",
+        "kb-5-4"
+      ],
+      "answer": "两份资料的说法不一致，需要并列展示：\n\n- 按《03_蓝牙偶发断联排障指南》的 TF 卡兼容性备注：本机型 TF 卡最大支持 32GB，超过 32GB 的卡不保证识别 [kb-3-4]。\n- 按《04_BT重连机制说明》的 V2.3 发布说明：自 V2.3 起固件支持 exFAT 格式化的大容量存储，TF 卡上限提升至 64GB；32GB 及以下的卡继续按 FAT32 处理，无需重新格式化 [kb-4-4]。\n\n因此上限取决于固件版本：V2.3 之前为 32GB，V2.3 起为 64GB。资料中未提及如何查询当前固件版本。\n\nAnswer: TF 卡上限存在版本差异——旧说明为最大 32GB（超过不保证识别）[kb-3-4]；V2.3 起固件上限提升至 64GB（支持 exFAT 大容量存储，32GB 及以下仍按 FAT32 处理）[kb-4-4]。"
+    }
+  ]
+}

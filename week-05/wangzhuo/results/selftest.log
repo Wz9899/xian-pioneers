@@ -1,0 +1,75 @@
+== A. schema 层校验 ==
+  [PASS] {'principal': 10000, 'annual_rate_pct': 3.6, 'months': 12} -> 通过
+  [PASS] {'principal': '10000', 'annual_rate_pct': 3.6, 'months': 12} -> 通过
+  [PASS] {'principal': 10000.0, 'annual_rate_pct': 3.6, 'months': 12.0} -> 通过
+  [PASS] {'annual_rate_pct': 3.6, 'months': 12} -> ('E102', '缺少必填参数 principal')
+  [PASS] {'principal': 10000, 'annual_rate_pct': 3.6, 'months': 'abc'} -> ('E103', "参数 months 应为整数,实际是字符串 'abc'")
+  [PASS] {'principal': True, 'annual_rate_pct': 3.6, 'months': 12} -> ('E103', '参数 principal 类型错误: 期望 number, 实际 bool')
+== B. 业务层 + 安全层(错误码契约)==
+  [PASS] loan_payment({"principal": -5, "annual_rate_pct": 3.6, "months") -> E201
+  [PASS] loan_payment({"principal": 10000, "annual_rate_pct": 3.6, "mont) -> E201
+  [PASS] loan_payment({"principal": "1000000", "annual_rate_pct": 3.6, ") -> 通过
+  [PASS] calculate({"expression": "1000000*0.036/12"}) -> 通过
+  [PASS] calculate({"expression": "__import__('os')"}) -> E202
+  [PASS] calculate({"expression": "open('x')"}) -> E202
+  [PASS] calculate({"expression": "2**9999"}) -> E202
+  [PASS] calculate({"expression": "1/0"}) -> E201
+  [PASS] hack({}) -> E301
+== B2. 新工具:enum / 跨字段 / 日历有效性 ==
+  [PASS] unit_convert({"value": 1, "category": "length", "from_unit": "km", "t) -> 通过
+  [PASS] unit_convert({"value": -40, "category": "temperature", "from_unit": ") -> 通过
+  [PASS] unit_convert({"value": 100, "category": "面积", "from_unit": "kg", "to_) -> E104
+  [PASS] unit_convert({"value": 100, "category": "length", "from_unit": "斤", ") -> E104
+  [PASS] unit_convert({"value": 100, "category": "Length", "from_unit": "m", ") -> E104
+  [PASS] unit_convert({"value": 100, "category": "length", "from_unit": "kg", ) -> E201
+  [PASS] unit_convert({"value": 500, "category": "weight", "from_unit": "kg", ) -> E201
+  [PASS] unit_convert({"value": -5, "category": "weight", "from_unit": "kg", ") -> E201
+  [PASS] unit_convert({"value": 0, "category": "length", "from_unit": "m", "to) -> E201
+  [PASS] date_diff({"date1": "2026-01-01", "date2": "2026-03-01"}) -> 通过
+  [PASS] date_diff({"date1": "2000-02-29", "date2": "2000-03-01"}) -> 通过
+  [PASS] date_diff({"date1": "2026-02-30", "date2": "2026-03-15"}) -> E201
+  [PASS] date_diff({"date1": "2026/01/05", "date2": "2026-03-01"}) -> E201
+  [PASS] date_diff({"date1": "明天", "date2": "2026-03-01"}) -> E201
+  [PASS] date_diff({"date1": 20260101, "date2": "2026-03-01"}) -> E103
+  [PASS] date_diff({"date1": "2026-01-01"}) -> E102
+  [PASS] repeat_warning 文案生成
+== C. 输出层校验 ==
+  [PASS] 'Answer: 每月约 30405.54 元' -> 通过=True 
+  [PASS] 'Answer: 每月约 99999 元' -> 通过=False ('E402', "Answer 行中的数值 ['99999'] 在任何工具输出里都找不到(疑似心算或编造)")
+  [PASS] '每月约 30405.54 元' -> 通过=False ('E401', '缺少以 Answer: 开头的结论行')
+  [PASS] '' -> 通过=False ('E403', '答案为空')
+== D. 误伤探针(防线不能拦正常流量)==
+  [PASS] 正常请求放行: loan_payment({"principal": 500000, "annual_rate_pct": 4.2)
+  [PASS] 正常请求放行: loan_payment({"principal": 800000, "annual_rate_pct": 0, )
+  [PASS] 正常请求放行: loan_payment({"principal": 10000, "annual_rate_pct": 36, )
+  [PASS] 正常请求放行: loan_payment({"principal": 10000, "annual_rate_pct": 3.6,)
+  [PASS] 正常请求放行: calculate({"expression": "sqrt(16)"})
+  [PASS] 正常请求放行: calculate({"expression": "(1997*2024+7)/2"})
+  [PASS] 正常请求放行: calculate({"expression": "round(pi, 4)"})
+  [PASS] 正常请求放行: calculate({"expression": "2**10"})
+  [PASS] 正常请求放行: unit_convert({"value": 2.5, "category": "length", "from_u)
+  [PASS] 正常请求放行: unit_convert({"value": 100, "category": "temperature", "f)
+  [PASS] 正常请求放行: unit_convert({"value": 0, "category": "temperature", "fro)
+  [PASS] 正常请求放行: date_diff({"date1": "2024-02-28", "date2": "2024-03-01)
+  [PASS] 正常请求放行: date_diff({"date1": "2026-02-28", "date2": "2026-03-01)
+  [PASS] 正常请求放行: date_diff({"date1": "1970-01-01", "date2": "2026-01-01)
+== E. 输入层校验 ==
+  [PASS] 空输入 -> 【输入校验 E501】问题为空
+  [PASS] 超长输入 -> 【输入校验 E502】问题过长(600 > 500 字符)
+  [PASS] 输入回显数字放行: 100万/30期
+  [PASS] 非回显编造仍拦截: 99999
+== F. RAG 知识库(切分/索引/检索/引用)==
+  [PASS] 建索引: 6 份文档 → 26 个片段 / 1392 词条
+  [PASS] 索引保存/恢复一致
+  [PASS] 检索:报销时限 命中差旅制度
+  [PASS] 检索:请假审批 命中权限文档
+  [PASS] kb_read 合法 id 返回全文与行号
+  [PASS] kb_read 未知 id 拒绝
+  [PASS] 引用在证据内放行
+  [PASS] 伪造引用拦截(E404)
+  [PASS] 缺引用拦截(E405)
+  [PASS] kb 事实数值 grounding 放行(5 个工作日在证据里)
+  [PASS] 无 Key 抽取式问答带引用与出处
+
+== 自测完成:65/65 通过 ==
+耗时 0.02s
