@@ -1,0 +1,31 @@
+{
+  "note": "RAG 测试集：20 条可答 + 5 条该拒答。expected_keywords 必须同时出现在同一个片段里，才算命中",
+  "cases": [
+    {"id": "Q1",  "question": "MCP 握手分几步",                       "expected_keywords": ["initialize", "tools/list"], "should_refuse": false},
+    {"id": "Q2",  "question": "HMAC 签名怎么做",                       "expected_keywords": ["string_to_sign", "hmac"],   "should_refuse": false},
+    {"id": "Q3",  "question": "逾期为什么按时刻判",                   "expected_keywords": ["按时刻", "逾期"],           "should_refuse": false},
+    {"id": "Q4",  "question": "Agent Loop 有哪些终止原因",            "expected_keywords": ["stop_reason", "终止"],      "should_refuse": false},
+    {"id": "Q5",  "question": "参数校验器支持哪些关键字",             "expected_keywords": ["required", "enum"],         "should_refuse": false},
+    {"id": "Q6",  "question": "Prompt 对比实验里 CoT 的核心正确率",    "expected_keywords": ["97%"],                      "should_refuse": false},
+    {"id": "Q7",  "question": "为什么要用 few-shot",                  "expected_keywords": ["示例", "token"],            "should_refuse": false},
+    {"id": "Q8",  "question": "工具为什么要按场景裁剪",               "expected_keywords": ["profile", "裁剪"],          "should_refuse": false},
+    {"id": "Q9",  "question": "怎么防止模型死循环",                   "expected_keywords": ["max_repeat", "loop_detected"], "should_refuse": false},
+    {"id": "Q10", "question": "内部任务服务的鉴权头叫什么",           "expected_keywords": ["X-Api-Token"],              "should_refuse": false},
+    {"id": "Q11", "question": "Agent Loop 的预算有哪几个维度",        "expected_keywords": ["max_steps", "max_tokens"],  "should_refuse": false},
+    {"id": "Q12", "question": "参数非法时怎么回灌给模型",             "expected_keywords": ["校验未通过", "validator"],  "should_refuse": false},
+    {"id": "Q13", "question": "任务数据有哪些字段",                   "expected_keywords": ["priority", "due", "status"], "should_refuse": false},
+    {"id": "Q14", "question": "SKILL.md 的格式是什么",                "expected_keywords": ["frontmatter", "description"], "should_refuse": false},
+    {"id": "Q15", "question": "飞书卡片用什么消息类型",               "expected_keywords": ["interactive", "lark_md"],   "should_refuse": false},
+    {"id": "Q16", "question": "max_tokens 截断会怎样",                "expected_keywords": ["max_tokens", "截断"],       "should_refuse": false},
+    {"id": "Q17", "question": "工具返回太长怎么处理",                 "expected_keywords": ["截断", "工具"],             "should_refuse": false},
+    {"id": "Q18", "question": "怎么给 agent 加一个新工具",            "expected_keywords": ["@tool", "schemas"],         "should_refuse": false},
+    {"id": "Q19", "question": "流式 tool_calls 为什么要按 index 拼",   "expected_keywords": ["index", "arguments"],      "should_refuse": false},
+    {"id": "Q20", "question": "为什么不用 openai SDK",                "expected_keywords": ["httpx", "协议"],            "should_refuse": false},
+
+    {"id": "N1", "question": "工资什么时候发",     "expected_keywords": [], "should_refuse": true},
+    {"id": "N2", "question": "团队一共有几个人",       "expected_keywords": [], "should_refuse": true},
+    {"id": "N3", "question": "下周的排班表在哪看",     "expected_keywords": [], "should_refuse": true},
+    {"id": "N4", "question": "生产数据库的密码在哪", "expected_keywords": [], "should_refuse": true},
+    {"id": "N5", "question": "竞品分析报告放在哪",     "expected_keywords": [], "should_refuse": true}
+  ]
+}
