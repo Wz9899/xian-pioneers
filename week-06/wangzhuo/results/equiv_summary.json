@@ -1,0 +1,299 @@
+{
+  "summary": {
+    "questions": 8,
+    "ok_loop": 8,
+    "ok_graph": 8,
+    "ok_agree": 8,
+    "tools_count_agree": 6,
+    "citations_overlap": 8,
+    "answer_format_agree": 8,
+    "avg_rounds_loop": 3.0,
+    "avg_rounds_graph": 3.0,
+    "avg_tokens_loop": 6396,
+    "avg_tokens_graph": 6124
+  },
+  "rows": [
+    {
+      "qid": "q1",
+      "question": "差旅报销要在多少天内提交?",
+      "loop": {
+        "ok": true,
+        "rounds": 3,
+        "llm_calls": 3,
+        "tool_calls": 2,
+        "tokens": 4723,
+        "citations": [
+          "kb-1-3",
+          "kb-2-4"
+        ],
+        "answer": "差旅报销的提交时限规定如下：\n\n- 报销单必须在**出差返回后 5 个工作日内**提交，逾期不予受理 [kb-1-3]。\n- 报销流程为：系统填单 → 附发票原件 → 部门经理审批 → 财务复核 → 次月 15 日前打款 [kb-1-3]。\n- 另外，请假期间发生的差旅费用不予报销；出差途中请假的差旅部分仍按差旅报销制度执行 [kb-2-4]。\n\nAnswer: 差旅报销单须在出差返回后 5 个工作日内提交，逾期不予受理 [kb-1-3]。"
+      },
+      "graph": {
+        "ok": true,
+        "rounds": 3,
+        "llm_calls": 3,
+        "tool_calls": 2,
+        "tokens": 4706,
+        "citations": [
+          "kb-1-3",
+          "kb-2-4"
+        ],
+        "answer": "差旅报销须在**出差返回后 5 个工作日内**提交，逾期不予受理 [kb-1-3]。\n\n流程为：系统填单 → 附发票原件 → 部门经理审批 → 财务复核 → 次月 15 日前打款 [kb-1-3]。\n\n补充：请假期间发生的差旅费用不予报销；出差途中请假的差旅部分仍按差旅报销制度执行 [kb-2-4]。\n\nAnswer: 差旅报销单必须在出差返回后 5 个工作日内提交，逾期不予受理 [kb-1-3]。"
+      },
+      "equiv": {
+        "ok_same": true,
+        "tools_same_count": true,
+        "citations_overlap": true,
+        "answer_has_Answer_line": true
+      }
+    },
+    {
+      "qid": "q2",
+      "question": "一线城市出差住宿报销上限是多少?",
+      "loop": {
+        "ok": true,
+        "rounds": 3,
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "tokens": 6003,
+        "citations": [
+          "kb-1-2",
+          "kb-1-3"
+        ],
+        "answer": "**一线城市出差住宿报销上限:400 元/晚**(一线城市指北京、上海、广州、深圳)[kb-1-2]。\n\n补充相关规则:\n- 其他城市上限为 300 元/晚 [kb-1-2]。\n- 同城会议住宿需事前说明,未获批准则按 300 元/晚上限报销 [kb-1-2]。\n- 报销单须在出差返回后 5 个工作日内提交,逾期不予受理 [kb-1-3]。\n\nAnswer: 一线城市(北上广深)出差住宿报销上限为 400 元/晚 [kb-1-2];其他城市 300 元/晚,同城会议住宿未获事前批准按 300 元/晚上限报销 [kb-1-2]。"
+      },
+      "graph": {
+        "ok": true,
+        "rounds": 2,
+        "llm_calls": 2,
+        "tool_calls": 2,
+        "tokens": 3541,
+        "citations": [
+          "kb-1-2"
+        ],
+        "answer": "一线城市（北上广深）出差住宿报销上限为 **400 元/晚** [kb-1-2]。\n\n补充说明：\n- 其他城市为 300 元/晚 [kb-1-2]。\n- 同城会议住宿需事前说明，未获批准则按 300 元/晚上限报销 [kb-1-2]。\n\nAnswer: 一线城市（北上广深）出差住宿报销上限为 400 元/晚 [kb-1-2]；其他城市 300 元/晚，同城会议住宿未获批准按 300 元/晚上限报销 [kb-1-2]。"
+      },
+      "equiv": {
+        "ok_same": true,
+        "tools_same_count": false,
+        "citations_overlap": true,
+        "answer_has_Answer_line": true
+      }
+    },
+    {
+      "qid": "q3",
+      "question": "请假 5 天需要谁审批?",
+      "loop": {
+        "ok": true,
+        "rounds": 3,
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "tokens": 6000,
+        "citations": [
+          "kb-2-1",
+          "kb-2-2",
+          "kb-2-3"
+        ],
+        "answer": "请假 5 天属于“超过 3 天”这一档，因此审批链如下：\n\n- **部门经理审批**，然后**报总监批准**，并**抄送 HR 备案** [kb-2-1]\n\n补充说明：\n- 请假单原则上须提前 1 个工作日提交；突发病假可在返岗后 1 个工作日内补单 [kb-2-2]\n- 若为病假，需附医院证明；连续 3 天以上需二级以上医院证明 [kb-2-3]\n\nAnswer: 请假 5 天（超过 3 天）需先由部门经理审批，再报总监批准，并抄送 HR 备案 [kb-2-1]；请假单原则上须提前 1 个工作日提交 [kb-2-2]，若为病假且连续 3 天以上需附二级以上医院证明 [kb-2-3]。"
+      },
+      "graph": {
+        "ok": true,
+        "rounds": 3,
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "tokens": 5891,
+        "citations": [
+          "kb-2-1",
+          "kb-2-2"
+        ],
+        "answer": "请假 5 天属于“超过 3 天”的情形，审批链如下：\n\n- 先由**部门经理审批**，再报**总监批准**，并**抄送 HR 备案** [kb-2-1]。\n- 另外，请假单原则上须**提前 1 个工作日**提交；如果是突发病假，可以在返岗后 1 个工作日内补单 [kb-2-2]。\n\nAnswer: 请假 5 天（超过 3 天）需部门经理审批后报总监批准，并抄送 HR 备案 [kb-2-1]；请假单原则上须提前 1 个工作日提交 [kb-2-2]。"
+      },
+      "equiv": {
+        "ok_same": true,
+        "tools_same_count": true,
+        "citations_overlap": true,
+        "answer_has_Answer_line": true
+      }
+    },
+    {
+      "qid": "q9",
+      "question": "TestMind 里怎么建知识库?",
+      "loop": {
+        "ok": true,
+        "rounds": 4,
+        "llm_calls": 4,
+        "tool_calls": 5,
+        "tokens": 9663,
+        "citations": [
+          "kb-5-1",
+          "kb-5-3",
+          "kb-5-4",
+          "kb-7-3"
+        ],
+        "answer": "在 TestMind 里建知识库的步骤（依据《TestMind平台使用指南》“建库”小节）：\n\n1. 把团队文档（支持 md / txt / json / csv 格式）放入 `kb/` 目录 [kb-5-1]。\n2. 执行 `python rag_agent.py --build` 生成索引 [kb-5-1]。\n3. 索引文件为 `index/index.json`，可保存、可恢复；文档变更后需要重新 build [kb-5-1]。\n\n补充说明：知识库的答案需遵守引用规范，引用编号必须来自本次检索或读取的证据，格式为 [kb-文档号-块号] [kb-5-3]；例会也确定所有 RAG 答案必须带引用编号，无引用的答案不进入知识库案例 [kb-7-3]。另外，当前版本为单轮问答，追问沿用同一会话上下文的能力仍在规划中 [kb-5-4]。\n\nAnswer: TestMind 建库方法：将 md"
+      },
+      "graph": {
+        "ok": true,
+        "rounds": 5,
+        "llm_calls": 5,
+        "tool_calls": 8,
+        "tokens": 13016,
+        "citations": [
+          "kb-5-1",
+          "kb-5-2",
+          "kb-7-2"
+        ],
+        "answer": "Answer: TestMind 建库方式为：把团队文档（支持 md/txt/json/csv）放入 kb/ 目录，然后执行 `python rag_agent.py --build` 生成索引；索引文件为 index/index.json，可保存、可恢复，文档变更后需重新 build [kb-5-1]。建库后可用 `python rag_agent.py --ask \"你的问题\"` 提问，答案中每个事实带 [kb-x-y] 编号并可回溯到来源文档与小节 [kb-5-2]；无模型 Key 时可加 `--offline`，直接返回带编号与出处的原文片段 [kb-5-2]。另需注意：知识平台周三 22:00-24:00 停机维护，期间检索服务不可用 [kb-7-2]。资料中未提及图形界面方式创建知识库的步骤。"
+      },
+      "equiv": {
+        "ok_same": true,
+        "tools_same_count": false,
+        "citations_overlap": true,
+        "answer_has_Answer_line": true
+      }
+    },
+    {
+      "qid": "q11",
+      "question": "请假单和报销单的提交时限分别是什么?",
+      "loop": {
+        "ok": true,
+        "rounds": 2,
+        "llm_calls": 2,
+        "tool_calls": 2,
+        "tokens": 3596,
+        "citations": [
+          "kb-1-3",
+          "kb-2-2",
+          "kb-2-4"
+        ],
+        "answer": "两项时限都已在知识库中找到：\n\n**请假单**：原则上须提前 1 个工作日提交；突发病假可在返岗后 1 个工作日内补单 [kb-2-2]。\n\n**报销单**：必须在出差返回后 5 个工作日内提交，逾期不予受理 [kb-1-3]。\n\n补充说明：请假期间发生的差旅费用不予报销；出差途中请假的差旅部分仍按差旅报销制度执行 [kb-2-4]。\n\nAnswer: 请假单原则上须提前 1 个工作日提交（突发病假可在返岗后 1 个工作日内补单）[kb-2-2]；报销单须在出差返回后 5 个工作日内提交，逾期不予受理 [kb-1-3]。"
+      },
+      "graph": {
+        "ok": true,
+        "rounds": 2,
+        "llm_calls": 2,
+        "tool_calls": 2,
+        "tokens": 3605,
+        "citations": [
+          "kb-1-3",
+          "kb-2-2",
+          "kb-2-4"
+        ],
+        "answer": "两类表单的提交时限在知识库中都有明确记载：\n\n**请假单**：原则上须提前 1 个工作日提交；突发病假可在返岗后 1 个工作日内补单 [kb-2-2]。\n\n**报销单**：必须在出差返回后 5 个工作日内提交，逾期不予受理 [kb-1-3]。\n\n补充说明：请假期间发生的差旅费用不予报销；出差途中请假的差旅部分仍按差旅报销制度执行 [kb-2-4]。\n\nAnswer: 请假单原则上须提前 1 个工作日提交（突发病假可在返岗后 1 个工作日内补单）[kb-2-2]；报销单须在出差返回后 5 个工作日内提交，逾期不予受理 [kb-1-3]。"
+      },
+      "equiv": {
+        "ok_same": true,
+        "tools_same_count": true,
+        "citations_overlap": true,
+        "answer_has_Answer_line": true
+      }
+    },
+    {
+      "qid": "q12",
+      "question": "设备支持卫星短信功能吗?",
+      "loop": {
+        "ok": true,
+        "rounds": 3,
+        "llm_calls": 4,
+        "tool_calls": 4,
+        "tokens": 10281,
+        "citations": [
+          "kb-3-1",
+          "kb-3-2",
+          "kb-3-4",
+          "kb-4-1",
+          "kb-4-2",
+          "kb-4-4"
+        ],
+        "answer": "Answer: 资料中未提及该设备是否支持卫星短信功能。本次检索返回的证据均与卫星通信无关：蓝牙断联排障指南中的现象为“蓝牙偶发断联，日志中可见 GATT error 133”[kb-3-1]，临时恢复步骤为关闭再打开蓝牙开关或重启设备[kb-3-2]；BT 重连机制说明中的术语对照指出“GATT 133”即 HCI 错误码 0x08[kb-4-1]，V2.3 起引入 BT 自动重连[kb-4-2]；TF 卡兼容性备注为本机型最大支持 32GB[kb-3-4]，V2.3 起上限提升至 64GB[kb-4-4]。以上资料均未涉及卫星短信或卫星通信功能，故无法确认支持与否，建议查阅该机型官方规格书或向产品团队确认。"
+      },
+      "graph": {
+        "ok": true,
+        "rounds": 3,
+        "llm_calls": 3,
+        "tool_calls": 4,
+        "tokens": 7350,
+        "citations": [
+          "kb-3-4",
+          "kb-3-5",
+          "kb-4-1",
+          "kb-4-2",
+          "kb-4-4"
+        ],
+        "answer": "知识库中现有文档（差旅报销制度、蓝牙断联排障、BT 重连机制、TestMind 平台指南、AgentLoop 开发规范）均未涉及卫星短信或卫星通信功能。\n\n**结论：资料中未提及。**\n\n我检索了\"卫星短信\"\"卫星通信 功能支持\"\"卫星 北斗 应急通信 无网络\"\"设备规格 机型 功能列表\"等关键词，返回的片段全部来自蓝牙断联排障、BT 重连机制、差旅报销、平台使用指南等文档，没有任何一条提到卫星短信或卫星通信能力 [kb-3-5][kb-4-1][kb-4-2][kb-3-4][kb-4-4]。因此无法确认该设备是否支持卫星短信功能，建议查阅该机型的官方产品规格书或联系厂商确认。\n\nAnswer: 资料中未提及该设备是否支持卫星短信功能——知识库现有文档（蓝牙排障、BT 重连、差旅报销、平台指南等）均无卫星短信/卫星通信相关内容 [kb-3-5][kb-4-1][kb-4-2][kb-3-"
+      },
+      "equiv": {
+        "ok_same": true,
+        "tools_same_count": true,
+        "citations_overlap": true,
+        "answer_has_Answer_line": true
+      }
+    },
+    {
+      "qid": "q13",
+      "question": "TF 卡最大支持多少 GB?",
+      "loop": {
+        "ok": true,
+        "rounds": 3,
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "tokens": 5095,
+        "citations": [
+          "kb-3-4",
+          "kb-4-4"
+        ],
+        "answer": "资料中存在两种说法，取决于固件版本：\n\n- **32GB**：排障指南的“TF 卡兼容性备注”写明“本机型 TF 卡最大支持 32GB，超过 32GB 的卡不保证识别” [kb-3-4]。\n- **64GB**：V2.3 发布说明写明“自 V2.3 起，固件支持 exFAT 格式化的大容量存储，TF 卡上限提升至 64GB”，并且 32GB 及以下的卡继续按 FAT32 处理，无需重新格式化 [kb-4-4]。\n\n两份资料没有明确说明哪一份更新或更权威，因此并列展示。若设备已升级到 V2.3 及以上固件，按 64GB 上限理解；若为更早版本，则按 32GB 上限理解。\n\nAnswer: TF 卡上限存在版本差异——排障指南称本机型最大支持 32GB（超过不保证识别）[kb-3-4]；V2.3 发布说明称自 V2.3 起上限提升至 64GB（支持 exFAT，32GB 及以下仍按 FAT32"
+      },
+      "graph": {
+        "ok": true,
+        "rounds": 3,
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "tokens": 5072,
+        "citations": [
+          "kb-3-4",
+          "kb-4-4"
+        ],
+        "answer": "资料中存在两种说法，取决于固件版本：\n\n- **32GB**：排障指南的“TF 卡兼容性备注”写明“本机型 TF 卡最大支持 32GB，超过 32GB 的卡不保证识别” [kb-3-4]。\n- **64GB**：V2.3 发布说明写明“自 V2.3 起，固件支持 exFAT 格式化的大容量存储，TF 卡上限提升至 64GB”，并且 32GB 及以下的卡继续按 FAT32 处理，无需重新格式化 [kb-4-4]。\n\n两份资料没有明确说明哪一份更新或更权威，因此并列展示；如果设备已升级到 V2.3 及以上固件，按 64GB 上限理解更合适，否则按 32GB。\n\nAnswer: TF 卡上限存在两种说法：排障指南称最大支持 32GB（超过不保证识别）[kb-3-4]；V2.3 发布说明称自 V2.3 起上限提升至 64GB（支持 exFAT，32GB 及以下仍按 FAT32）[kb-4-4]。"
+      },
+      "equiv": {
+        "ok_same": true,
+        "tools_same_count": true,
+        "citations_overlap": true,
+        "answer_has_Answer_line": true
+      }
+    },
+    {
+      "qid": "q16",
+      "question": "年假最多有多少天?",
+      "loop": {
+        "ok": true,
+        "rounds": 3,
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "tokens": 5809,
+        "citations": [
+          "kb-2-3"
+        ],
+        "answer": "根据知识库《02_请假审批权限.md》\"假期类型\"一节：年假按司龄为 5~15 天，可拆分使用，最小单位 0.5 天 [kb-2-3]。因此年假最多为 15 天（司龄最长档）[kb-2-3]。资料中未提及各司龄档位对应的具体天数划分。\n\nAnswer: 年假最多 15 天（按司龄 5~15 天，可拆分使用，最小单位 0.5 天）[kb-2-3]"
+      },
+      "graph": {
+        "ok": true,
+        "rounds": 3,
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "tokens": 5809,
+        "citations": [
+          "kb-2-3"
+        ],
+        "answer": "根据知识库《02_请假审批权限.md》\"假期类型\"一节：年假按司龄为 5~15 天，可拆分使用，最小单位 0.5 天 [kb-2-3]。因此年假最多为 15 天（司龄最长档）[kb-2-3]。资料中未提及各司龄档位对应的具体天数划分。\n\nAnswer: 年假最多 15 天（按司龄 5~15 天，可拆分使用，最小单位 0.5 天）[kb-2-3]"
+      },
+      "equiv": {
+        "ok_same": true,
+        "tools_same_count": true,
+        "citations_overlap": true,
+        "answer_has_Answer_line": true
+      }
+    }
+  ]
+}

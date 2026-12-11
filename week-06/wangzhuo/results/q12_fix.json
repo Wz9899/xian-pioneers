@@ -1,0 +1,14 @@
+{
+ "q12_fix": {
+  "loop": {
+   "ok": true,
+   "rounds": 3,
+   "tokens": 7402
+  },
+  "graph": {
+   "ok": true,
+   "rounds": 3,
+   "tokens": 10416
+  }
+ }
+}

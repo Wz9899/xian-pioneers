@@ -1,0 +1,11 @@
+graph TD
+  S((开始)) --> input_gate
+  act --> agent
+  revise --> finish
+  finish --> __end__
+  input_gate -- "agent" --> agent
+  input_gate -- "finish" --> finish
+  agent -- "act" --> act
+  agent -- "validate" --> validate
+  validate -- "finish" --> finish
+  validate -- "revise" --> revise
